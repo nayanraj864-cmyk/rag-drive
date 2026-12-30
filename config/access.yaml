@@ -1,0 +1,22 @@
+# Who can read what. Edit this file and restart the server to apply changes.
+
+# Every file has one access level. Files that match no rule below get this one.
+default_level: internal
+
+# The levels each role can read. API keys are mapped to roles in .env.
+roles:
+  employee:
+    levels: [internal]
+  hr_leadership:
+    levels: [internal, hr_leadership]
+  admin:
+    levels: [internal]
+    can_sync: true
+
+# Restricted files, by path inside the synced folder. "*" matches anything.
+# The first matching rule wins. Upper and lower case are treated the same.
+restricted_paths:
+  - pattern: "Restricted/*"
+    level: hr_leadership
+  - pattern: "*Leadership_Compensation*"
+    level: hr_leadership
